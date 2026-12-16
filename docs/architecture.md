@@ -1,13 +1,13 @@
 ﻿# Architecture
 
 ```text
-Browser ──HTTP──> Express app ──DATABASE_URL──> PostgreSQL
-                     │                              │
-                     └── static UI and REST API     └── named volume
+Browser ──HTTP :8080──> Nginx gateway ──HTTP──> Express replicas ──DATABASE_URL──> PostgreSQL
+                                                       │                               │
+                                                       └── static UI and REST API      └── named volume
 ```
 
-The browser receives HTML, CSS, and JavaScript from Express. Frontend operations use same-origin `/api` routes. Express validates requests and uses parameterized SQL through the `pg` pool. PostgreSQL owns durable records; application processes keep no student data in memory.
+The browser connects to the gateway. Nginx discovers app replicas through Docker DNS and distributes requests between them. Each Express process serves the static UI and REST API, validates requests, and uses parameterized SQL through the `pg` pool. PostgreSQL owns durable records; app processes keep no student data in memory.
 
-Compose provides the `db` hostname on its private network. The host reaches Express at port 8080, mapped to the configurable container `PORT` (3000 by default). The database is not published on a host port.
+Compose provides the `db` hostname on its private network. The app listens on configurable `PORT` (3000 by default); the gateway publishes host port 8080. The database is not published on a host port.
 
-`/health` checks database connectivity. The Compose health check uses this route before reporting the app healthy. Schema changes are applied separately with the migration command.
+`/health` checks PostgreSQL connectivity. The app health check reports database readiness, and the gateway health check verifies that it can serve requests. Schema changes are applied separately with the migration command.

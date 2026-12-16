@@ -47,7 +47,7 @@ Student fields: `full_name`, `email`, `course`, `semester` (integer 1–12).
 4. **Backing services:** PostgreSQL is separate and configured through `DATABASE_URL`.
 5. **Build, release, run:** build image separately from runtime configuration.
 6. **Processes:** app instances are stateless; records live in PostgreSQL.
-7. **Port binding:** Express listens on configurable `PORT`.
+7. **Port binding:** Express listens on `PORT`; Nginx publishes host port 8080.
 8. **Concurrency:** independent app containers share the database; a load balancer distributes traffic.
 9. **Disposability:** health check and graceful SIGTERM/SIGINT handling.
 10. **Dev/prod parity:** same image and topology can use different configuration.
@@ -68,3 +68,4 @@ docker compose ps
 Both app processes share PostgreSQL and the same runtime configuration. Scale back to one with `docker compose up -d --scale app=1`.
 
 See [the documentation index](docs/index.md) for the architecture, API, operations, and Twelve-Factor notes.
+
