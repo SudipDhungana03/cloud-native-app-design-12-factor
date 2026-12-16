@@ -1,4 +1,4 @@
-﻿resolver 127.0.0.11 valid=10s ipv6=off;
+resolver 127.0.0.11 valid=10s ipv6=off;
 
 upstream student_app {
   zone student_app 64k;
@@ -18,3 +18,4 @@ server {
     proxy_set_header X-Forwarded-Proto $scheme;
   }
 }
+
