@@ -5,7 +5,8 @@
       POSTGRES_USER: student_app
       POSTGRES_PASSWORD: student_password
       POSTGRES_DB: student_manager
-    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U student_app -d student_manager"]
       interval: 5s
@@ -20,7 +21,6 @@
       APP_MESSAGE: ${APP_MESSAGE:-Welcome to the Student Management System}
       DATABASE_URL: ${DATABASE_URL:-postgres://student_app:student_password@db:5432/student_manager}
       DB_POOL_MAX: ${DB_POOL_MAX:-10}
-    ports: ["8080:${PORT:-3000}"]
     depends_on:
       db:
         condition: service_healthy
@@ -32,5 +32,23 @@
       start_period: 10s
     restart: unless-stopped
     init: true
+  gateway:
+    image: nginx:1.27.3-alpine
+    environment:
+      APP_PORT: ${PORT:-3000}
+    volumes:
+      - ./nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+    ports:
+      - "8080:80"
+    depends_on:
+      app:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/health || exit 1"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
 volumes:
   postgres_data:
