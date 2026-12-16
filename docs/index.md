@@ -14,3 +14,6 @@ Use these notes to run the demo, understand the architecture, and explain its Tw
 - [Security and limitations](security.md)
 - [Local development](development.md)
 - [Production considerations](production.md)
+
+- [Scaling app replicas](concurrency.md)
+

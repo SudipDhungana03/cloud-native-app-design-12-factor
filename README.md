@@ -55,3 +55,16 @@ Student fields: `full_name`, `email`, `course`, `semester` (integer 1–12).
 12. **Admin processes:** migration runs via `npm run migrate` as a one-off process.
 
 Educational demo only; it does not include authentication, production secret management, backups, or a production load balancer.
+
+### Run multiple app replicas
+
+The Nginx gateway publishes port 8080 and routes requests to independent app containers. To demonstrate Factor 8, run:
+
+```sh
+docker compose up --build -d --scale app=2
+docker compose ps
+```
+
+Both app processes share PostgreSQL and the same runtime configuration. Scale back to one with `docker compose up -d --scale app=1`.
+
+See [the documentation index](docs/index.md) for the architecture, API, operations, and Twelve-Factor notes.
