@@ -7,7 +7,7 @@ function escapeHtml(value) { return String(value).replace(/[&<>"']/g, ch => ({ "
 function initials(name) { return name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase(); }
 function showToast(message) { const toast = $("#toast"); toast.textContent = message; toast.classList.add("visible"); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("visible"), 2800); }
 async function api(url, options = {}) {
-  const response = await fetch(url, { ...options, headers: { ...(options.body ? { "Content-Type": "application/json" } : {}), ...options.headers } });
+  const response = await fetch(`${window.STUDENT_API_BASE || ""}${url}`, { ...options, headers: { ...(options.body ? { "Content-Type": "application/json" } : {}), ...options.headers } });
   if (!response.ok) { let message = "Something went wrong. Please try again."; try { message = (await response.json()).error || message; } catch {} throw new Error(message); }
   return response.status === 204 ? null : response.json();
 }

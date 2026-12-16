@@ -6,6 +6,18 @@ const app = express();
 const PORT = Number(process.env.PORT || 3000);
 const APP_MESSAGE = process.env.APP_MESSAGE || "Welcome to Student Manager";
 const columns = "id, full_name, email, course, semester, created_at";
+const FRONTEND_ORIGIN = (process.env.FRONTEND_ORIGIN || "").replace(/\/$/, "");
+app.use((req, res, next) => {
+  const origin = req.get("Origin");
+  if (origin && FRONTEND_ORIGIN && origin === FRONTEND_ORIGIN) {
+    res.setHeader("Access-Control-Allow-Origin", FRONTEND_ORIGIN);
+    res.setHeader("Vary", "Origin");
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  }
+  if (req.method === "OPTIONS") return res.sendStatus(204);
+  next();
+});
 app.use(express.json({ limit: "32kb" }));
 app.use(express.static(path.join(__dirname, "..", "public")));
 app.use((req, res, next) => {

@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: student-manager-api
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: APP_MESSAGE
+        value: Welcome to the Student Management System
+      - key: DB_POOL_MAX
+        value: "5"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: student-manager-db
+          property: connectionString
+      - key: FRONTEND_ORIGIN
+        sync: false
+
+databases:
+  - name: student-manager-db
+    databaseName: student_manager
+    user: student_app
+    plan: free
+    region: oregon
+    postgresMajorVersion: "16"

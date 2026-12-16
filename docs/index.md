@@ -17,3 +17,5 @@ Use these notes to run the demo, understand the architecture, and explain its Tw
 
 - [Scaling app replicas](concurrency.md)
 
+
+- [Deploying the frontend and API](deployment.md)
