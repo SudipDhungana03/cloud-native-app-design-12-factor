@@ -1,4 +1,4 @@
-﻿CREATE TABLE IF NOT EXISTS students (
+CREATE TABLE IF NOT EXISTS students (
  id SERIAL PRIMARY KEY,
  full_name VARCHAR(100) NOT NULL,
  email VARCHAR(255) NOT NULL UNIQUE,
@@ -8,3 +8,4 @@
 );
 CREATE INDEX IF NOT EXISTS idx_students_full_name ON students (full_name);
 CREATE INDEX IF NOT EXISTS idx_students_course ON students (course);
+
